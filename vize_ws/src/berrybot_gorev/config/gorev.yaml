@@ -1,0 +1,25 @@
+menzil_dugumu:
+  ros__parameters:
+    use_sim_time: true
+    min_menzil: 0.02
+    max_menzil: 2.0
+    gorus_acisi: 0.2618
+
+kurye:
+  ros__parameters:
+    use_sim_time: true
+    istasyon_adlari: ["A", "B", "C"]
+    istasyon_x: [0.50, 0.65, 1.45]
+    istasyon_y: [-0.55, 0.55, -0.25]
+    pano_yon_derece: [180.0, 0.0, -90.0]
+    istasyon_sirasi: ["C", "A", "B"]
+    v_max: 0.12
+    v_ust_sinir: 0.20
+    w_max: 1.0
+    varis_toleransi: 0.05
+    yon_toleransi_derece: 5.0
+    bekleme_suresi: 4.0
+    durma_mesafesi: 0.18
+    yavaslama_mesafesi: 0.33
+    durum_hz: 4
+    denetim_etiketi: "vz-7mv77h"

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+  G18 · Görev 2: modele eklenen parça (RP2040'lı ana kart) ve planlanan kamera.
+  İki link ve iki fixed joint vardır; iki joint'un parent'ı da base_link'tir.
+  Konumlar base_link'e (aks ortası) göredir; base_link zeminden aks_yuksekligi kadar yukarıdadır.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Ana kart (Aşama 1.3'te cetvelle ölçülen değerler, metre) -->
+    <!-- TODO: aşağıdaki altı değeri kendi robotunuzdaki RP2040 kartını ölçerek yazın -->
+    <xacro:property name="kart_boy" value="0.051" />        <!-- x yönündeki boyut -->
+    <xacro:property name="kart_en" value="0.021" />         <!-- y yönündeki boyut -->
+    <xacro:property name="kart_kalinlik" value="0.004" />   <!-- z yönündeki boyut -->
+    <xacro:property name="kart_x" value="0.030" />          <!-- kart merkezinin aks ortasından ileri uzaklığı -->
+    <xacro:property name="kart_y" value="0.000" />          <!-- kart merkezinin orta düzlemden sola uzaklığı (sağ negatif) -->
+    <xacro:property name="kart_z_zemin" value="0.090" />    <!-- kart merkezinin zeminden yüksekliği -->
+
+    <link name="ana_kart_link">
+        <visual>
+            <geometry>
+                <box size="${kart_boy} ${kart_en} ${kart_kalinlik}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="mavi" />
+        </visual>
+    </link>
+
+    <joint name="base_ana_kart_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="ana_kart_link" />
+        <origin xyz="${kart_x} ${kart_y} ${kart_z_zemin - aks_yuksekligi}" rpy="0 0 0" />
+    </joint>
+
+    <!-- Planlanan kamera: gövdenin üst yüzünün ön kenarından 25 mm geride, orta düzlemden 20 mm solda,
+         üst yüzden 55 mm yukarıda; x ekseni ileri bakar ve 30° aşağı eğiktir.
+         REP 103'te y çevresinde pozitif pitch x eksenini aşağı çevirir. -->
+    <xacro:property name="kamera_x" value="${govde_x + govde_boy / 2.0 - 0.025}" />
+    <xacro:property name="kamera_y" value="0.020" />
+    <xacro:property name="kamera_z" value="${govde_taban_yukseklik + govde_yukseklik + 0.055 - aks_yuksekligi}" />
+    <xacro:property name="kamera_egim" value="${30.0 * pi / 180.0}" />
+
+    <link name="kamera_link">
+        <visual>
+            <geometry>
+                <box size="0.010 0.025 0.025" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="gri" />
+        </visual>
+    </link>
+
+    <joint name="base_kamera_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="kamera_link" />
+        <origin xyz="${kamera_x} ${kamera_y} ${kamera_z}" rpy="0 ${kamera_egim} 0" />
+    </joint>
+
+</robot>

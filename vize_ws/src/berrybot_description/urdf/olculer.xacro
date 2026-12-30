@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+  BerryBot'un bütün ölçüleri bu dosyadadır. Uzunluklar metre, kütleler kilogram cinsindendir.
+
+  Aşağıdaki uzunluklar başka bir robota aittir. Kendi robotunuzu cetvelle ölçün ve değerleri
+  metre cinsinden buraya yazın. Link'ler, joint'lar ve eylemsizlik değerleri bu ölçülerden hesaplanır.
+
+  Eksenler REP 103'e uyar (x ileri, y sola, z yukarı). base_link'in başlangıç noktası iki
+  tekerleğin dönme ekseninin ortasındadır (aks ortası); base_footprint bu noktanın zemindeki izdüşümüdür.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Tekerlek (sol ve sağ aynı) -->
+    <xacro:property name="teker_yaricap" value="0.025" />
+    <xacro:property name="teker_genislik" value="0.005" />    <!-- lastiğin eni -->
+    <xacro:property name="iz_genisligi" value="0.125" />      <!-- iki tekerleğin orta düzlemleri arasındaki uzaklık -->
+
+    <!-- Gövde dikdörtgen bir kutu olarak modellenmiştir -->
+    <xacro:property name="govde_boy" value="0.140" />          <!-- x yönündeki boyut -->
+    <xacro:property name="govde_en" value="0.100" />           <!-- y yönündeki boyut -->
+    <xacro:property name="govde_yukseklik" value="0.055" />    <!-- z yönündeki boyut -->
+    <xacro:property name="govde_x" value="0.025" />            <!-- gövde merkezinin aks ortasından ileri doğru uzaklığı -->
+    <xacro:property name="govde_taban_yukseklik" value="0.010" />  <!-- zeminden gövdenin alt yüzüne olan yükseklik -->
+
+    <!-- Bilyeli sarhoş teker (caster) -->
+    <xacro:property name="sarhos_yaricap" value="0.005" />
+    <xacro:property name="sarhos_x" value="0.075" />           <!-- aks ortası ile bilye merkezi arasındaki yatay uzaklık -->
+
+    <!-- HC-SR04 ultrasonik mesafe sensörü -->
+    <xacro:property name="ultrasonik_x" value="0.105" />     <!-- aks ortasından sensör kutusunun merkezine olan ileri uzaklık -->
+    <xacro:property name="ultrasonik_yukseklik" value="0.050" />   <!-- zeminden sensör merkezine olan yükseklik -->
+    <xacro:property name="ultrasonik_boy" value="0.015" />     <!-- sensör kutusunun boyutlarını değiştirmeniz gerekmez -->
+    <xacro:property name="ultrasonik_en" value="0.045" />
+    <xacro:property name="ultrasonik_kalinlik" value="0.02" />
+
+    <!-- Kütleler kilogram cinsindendir; bunları değiştirmeniz gerekmez -->
+    <xacro:property name="govde_kutle" value="0.35" />
+    <xacro:property name="teker_kutle" value="0.03" />
+    <xacro:property name="sarhos_kutle" value="0.01" />
+    <xacro:property name="ultrasonik_kutle" value="0.01" />
+
+</robot>

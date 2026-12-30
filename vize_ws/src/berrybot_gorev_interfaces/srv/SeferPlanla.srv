@@ -1,0 +1,4 @@
+string[] istasyonlar
+---
+bool kabul
+string gerekce

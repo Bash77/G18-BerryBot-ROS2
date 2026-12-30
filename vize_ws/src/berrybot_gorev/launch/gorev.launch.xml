@@ -1,0 +1,25 @@
+<launch>
+
+    <!-- Gazebo, robot, kopru ve RViz -->
+    <include file="$(find-pkg-share berrybot_bringup)/launch/berrybot_gazebo.launch.xml">
+        <arg name="dunya"
+             value="$(find-pkg-share berrybot_bringup)/worlds/asi_g2.sdf"/>
+    </include>
+
+    <!-- Ultrasonik menzil node'u -->
+    <node pkg="berrybot_gorev"
+          exec="menzil_dugumu"
+          name="menzil_dugumu"
+          output="screen">
+        <param from="$(find-pkg-share berrybot_gorev)/config/gorev.yaml"/>
+    </node>
+
+    <!-- Otonom kurye node'u -->
+    <node pkg="berrybot_gorev"
+          exec="kurye"
+          name="kurye"
+          output="screen">
+        <param from="$(find-pkg-share berrybot_gorev)/config/gorev.yaml"/>
+    </node>
+
+</launch>
